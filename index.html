@@ -346,27 +346,6 @@
         .text-center .section-subtitle { margin: 0 auto; }
 
         /* ─── WHY CHOOSE ─── */
-        .why-section { background: var(--off-white); }
-        .why-grid {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px;
-        }
-        .why-card {
-            background: var(--white); border-radius: 16px; padding: 32px 24px;
-            border: 1px solid var(--gray-200); transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-        }
-        .why-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-md);
-            border-color: var(--gray-300);
-        }
-        .why-icon {
-            width: 52px; height: 52px; border-radius: 13px;
-            background: var(--red-light); color: var(--red);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.2rem; margin-bottom: 20px;
-        }
-        .why-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
-        .why-card p { font-size: 0.9rem; color: var(--gray-500); line-height: 1.65; }
 
         /* ─── SERVICES ─── */
         .services-section { background: var(--white); }
@@ -398,10 +377,6 @@
         }
         .service-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
         .service-card p { font-size: 0.9rem; color: var(--gray-500); line-height: 1.65; margin-bottom: 18px; }
-        .service-card .service-tag {
-            display: inline-block; font-size: 0.72rem; font-weight: 700;
-            color: var(--red); letter-spacing: 0.08em; text-transform: uppercase;
-        }
 
         /* ─── WHO WE HELP ─── */
         .who-section { background: var(--off-white); }
@@ -426,22 +401,6 @@
         .who-card p { font-size: 0.82rem; color: var(--gray-500); line-height: 1.55; }
 
         /* ─── RESULTS / BEFORE-AFTER ─── */
-        .results-section { background: var(--white); }
-        .results-intro { display: grid; grid-template-columns: 2fr 1fr; gap: 48px; align-items: end; margin-bottom: 48px; }
-        .results-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
-        }
-        .result-card {
-            border-radius: 20px; overflow: hidden;
-            border: 1px solid var(--gray-200);
-            background: var(--white);
-            box-shadow: var(--shadow-sm);
-        }
-        .result-card-img {
-            position: relative; aspect-ratio: 3/2; overflow: hidden;
-            background: var(--gray-100);
-        }
-        .result-card-img img { width: 100%; height: 100%; object-fit: cover; }
         .result-tag {
             position: absolute; top: 16px; left: 16px;
             padding: 6px 14px; border-radius: 50px;
@@ -450,17 +409,6 @@
         }
         .result-tag.before { background: rgba(196,30,30,0.95); color: var(--white); }
         .result-tag.during { background: rgba(10,34,64,0.95); color: var(--white); }
-        .result-card-body { padding: 24px 28px; }
-        .result-card-body h4 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-        .result-card-body p { font-size: 0.88rem; color: var(--gray-500); line-height: 1.6; }
-        .content-warning {
-            background: rgba(196,30,30,0.06); border: 1px solid rgba(196,30,30,0.15);
-            border-radius: 12px; padding: 14px 20px;
-            font-size: 0.82rem; color: var(--gray-700);
-            display: flex; align-items: center; gap: 10px;
-            max-width: 500px;
-        }
-        .content-warning svg { color: var(--red); flex-shrink: 0; }
 
         /* ─── HOW IT WORKS ─── */
         .how-section {
@@ -545,13 +493,6 @@
             width: 100%; height: auto; border-radius: 20px;
             box-shadow: 0 24px 48px rgba(0,0,0,0.12);
         }
-        .about-floating-badge {
-            position: absolute; bottom: -20px; right: -20px;
-            background: var(--red); color: var(--white); padding: 22px 30px;
-            border-radius: 16px; box-shadow: 0 12px 30px rgba(196,30,30,0.35);
-        }
-        .about-floating-badge .num { font-size: 2.2rem; font-weight: 800; line-height: 1; }
-        .about-floating-badge .lbl { font-size: 0.78rem; font-weight: 600; opacity: 0.9; margin-top: 4px; }
         .about-content .section-subtitle { max-width: none; margin-bottom: 16px; }
         .about-features {
             display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px;
@@ -630,15 +571,6 @@
         .contact-detail-text small {
             display: block; color: rgba(255,255,255,0.5); font-size: 0.8rem; font-weight: 400;
         }
-        .emergency-box {
-            margin-top: 28px; background: var(--red); padding: 26px; border-radius: 16px;
-            text-align: center; box-shadow: var(--shadow-red);
-        }
-        .emergency-box h4 { font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; opacity: 0.9; letter-spacing: 0.05em; text-transform: uppercase; }
-        .emergency-box .big-phone {
-            font-size: 1.8rem; font-weight: 800; letter-spacing: -0.01em;
-        }
-        .emergency-box .big-phone a { color: var(--white); text-decoration: none; }
 
         .contact-form {
             background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
@@ -687,7 +619,7 @@
             display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1.2fr; gap: 40px;
             padding-bottom: 32px; border-bottom: 1px solid rgba(255,255,255,0.08);
         }
-        .footer-brand img { height: 42px; width: auto; margin-bottom: 16px; filter: brightness(0) invert(1); }
+        .footer-brand img { height: 42px; width: auto; margin-bottom: 16px; background: var(--white); padding: 5px 8px; border-radius: 8px; }
         .footer-brand p { color: rgba(255,255,255,0.5); font-size: 0.85rem; line-height: 1.7; max-width: 340px; }
         .footer-col h4 { font-size: 0.82rem; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--white); }
         .footer-col a {
@@ -718,10 +650,8 @@
             .hero-desc { margin: 0 auto 36px; }
             .hero-buttons { justify-content: center; }
             .hero-meta { justify-content: center; }
-            .why-grid { grid-template-columns: 1fr 1fr; }
             .services-grid { grid-template-columns: 1fr 1fr; }
             .who-grid { grid-template-columns: 1fr 1fr; }
-            .results-intro { grid-template-columns: 1fr; gap: 24px; }
             .test-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
             .about-grid { grid-template-columns: 1fr; gap: 56px; }
             .about-img-wrap { order: -1; max-width: 520px; margin: 0 auto; }
@@ -747,10 +677,8 @@
             .hero h1 { font-size: 2.2rem; }
             .hero-image img { height: 220px; }
             .section-title { font-size: 1.9rem; }
-            .why-grid { grid-template-columns: 1fr; }
             .services-grid { grid-template-columns: 1fr; }
             .who-grid { grid-template-columns: 1fr; }
-            .results-grid { grid-template-columns: 1fr; }
             .steps { grid-template-columns: 1fr; gap: 28px; }
             .steps::before { display: none; }
             .about-features { grid-template-columns: 1fr; }
@@ -758,6 +686,50 @@
             .footer-grid { grid-template-columns: 1fr; gap: 28px; }
             .emergency-bar .container { flex-direction: column; gap: 6px; }
             section { padding: 64px 0; }
+        }
+
+        /* Tidier homepage layout */
+        html { scroll-padding-top: 32px; }
+        section { padding: 84px 0; }
+        .services-grid { grid-template-columns: repeat(3, 1fr); }
+        .service-card p { margin-bottom: 0; }
+        .service-card h3 a { color: inherit; text-decoration: underline; text-decoration-color: rgba(196,30,30,0.35); text-underline-offset: 4px; }
+        .service-card h3 a:hover { color: var(--red); }
+        .services-more { max-width: 760px; margin: 36px auto 0; text-align: center; color: var(--gray-500); line-height: 1.7; }
+        .services-more a { color: var(--red); font-weight: 600; }
+        .about-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .about-photo { position: relative; }
+        .about-img-wrap .about-photo img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+        .about-note { margin-top: 12px; font-size: 0.82rem; color: var(--gray-500); }
+        .footer-grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; }
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+            .about-img-wrap { width: 100%; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 20px 24px; gap: 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 1px solid var(--gray-200); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; flex-shrink: 0; }
+            .nav-right { margin-left: auto; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            section { padding: 52px 0; }
+            .emergency-bar .container { flex-direction: row; }
+            .services-grid, .who-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+            .service-card { display: grid; grid-template-columns: 44px 1fr; column-gap: 16px; padding: 20px 18px; }
+            .service-card .service-icon { grid-row: 1 / 3; width: 44px; height: 44px; margin: 0; }
+            .service-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+            .who-card { padding: 14px 16px; }
+            .step { display: grid; grid-template-columns: 64px 1fr; column-gap: 18px; text-align: left; }
+            .step .step-icon-wrap { grid-row: 1 / 3; width: 60px; height: 60px; margin: 0; }
+            .step p { max-width: none; margin: 0; }
+            .test-grid { display: flex; gap: 14px; max-width: none; margin: 28px -24px 0; padding: 4px 24px 14px; overflow-x: auto; scroll-snap-type: x mandatory; }
+            .test-card { flex: 0 0 84%; scroll-snap-align: center; padding: 24px 22px; }
+            .test-card.reveal { opacity: 1; transform: none; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
+            .footer-brand, .footer-col:last-child { grid-column: 1 / -1; }
+        }
+        @media (max-width: 560px) {
+            .emergency-bar a { display: none; }
         }
 
         /* Floating call button */
@@ -916,63 +888,21 @@
 <!-- Credentials band -->
 <div class="creds-band">
     <div class="container creds-inner">
-        <span class="creds-label">Accredited &amp; Licensed</span>
+        <span class="creds-label">Licensed &amp; Insured</span>
         <div class="creds-list">
             <span class="cred"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg> Waste Carrier Licence</span>
             <span class="cred"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Fully Insured (£5m)</span>
             <span class="cred"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg> DBS Checked</span>
-            <span class="cred"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg> Compassion First</span>
             <span class="cred"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> Discreet &amp; Confidential</span>
         </div>
     </div>
 </div>
 
-<!-- Why Choose -->
-<section class="why-section">
-    <div class="container text-center">
-        <span class="section-label label-red">Why BioSure?</span>
-        <h2 class="section-title">More than cleaning &mdash; <span>specialist remediation</span></h2>
-        <p class="section-subtitle">When the situation calls for more than a standard clean, our trained team delivers safety, hygiene and peace of mind — every time.</p>
-    </div>
-    <div class="container">
-        <div class="why-grid">
-            <div class="why-card reveal">
-                <div class="why-icon">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                </div>
-                <h3>Safe Decontamination</h3>
-                <p>Full PPE, sealed containment and Environment Agency-compliant disposal of biohazardous waste — so your property is handed back genuinely safe.</p>
-            </div>
-            <div class="why-card reveal">
-                <div class="why-icon">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                </div>
-                <h3>Compassionate Service</h3>
-                <p>Many of our jobs follow a bereavement or crisis. We arrive quietly, listen carefully, and work with the sensitivity each family deserves.</p>
-            </div>
-            <div class="why-card reveal">
-                <div class="why-icon">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
-                </div>
-                <h3>Fully Insured &amp; Trained</h3>
-                <p>£5m public liability, licensed waste carriage and ongoing accredited training — we bring the paperwork as well as the expertise.</p>
-            </div>
-            <div class="why-card reveal">
-                <div class="why-icon">
-                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                </div>
-                <h3>Property Restored</h3>
-                <p>We don't just remove the hazard — we restore the space so it's ready to live in, rent out, or hand back, often within a single day.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- Services -->
 <section class="services-section" id="services">
     <div class="container text-center">
         <span class="section-label label-navy">Our Services</span>
-        <h2 class="section-title">Specialist cleaning we do every <span>day of the week</span></h2>
+        <h2 class="section-title">The jobs other cleaners <span>can&apos;t take on</span></h2>
         <p class="section-subtitle">Every job is handled by a trained, DBS-checked technician with the right PPE, equipment and disposal routes for the situation.</p>
     </div>
     <div class="container">
@@ -981,23 +911,20 @@
                 <div class="service-icon">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
                 </div>
-                <span class="service-tag">Emergency</span>
-                <h3>Biohazard Cleaning</h3>
+                <h3><a href="/blood-cleaning/">Biohazard Cleaning</a></h3>
                 <p>Safe removal and decontamination of blood, bodily fluids and biological waste, with sealed transport to licensed disposal.</p>
             </div>
             <div class="service-card reveal">
                 <div class="service-icon">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
                 </div>
-                <span class="service-tag">Sensitive</span>
-                <h3>Trauma &amp; Unattended Death</h3>
+                <h3><a href="/after-death-cleaning/">Trauma &amp; Unattended Death</a></h3>
                 <p>Discreet cleaning and restoration following accidents, suicides or unattended deaths — liaising with family, police and coroners.</p>
             </div>
             <div class="service-card reveal">
                 <div class="service-icon">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
                 </div>
-                <span class="service-tag">Police-Compliant</span>
                 <h3>Crime Scene Cleaning</h3>
                 <p>Thorough post-incident decontamination once the scene is released — evidence-aware, insurance-compatible reports included.</p>
             </div>
@@ -1005,51 +932,25 @@
                 <div class="service-icon">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h18v4H3zM5 7v14h14V7M9 11h6M9 15h6"/></svg>
                 </div>
-                <span class="service-tag">Whole Property</span>
-                <h3>Hoarder Property Clearance</h3>
+                <h3><a href="/hoarder-cleaning/">Hoarder Property Clearance</a></h3>
                 <p>Start-to-finish clearance of severely cluttered homes — respectfully sorting, disposing and deep-cleaning before handover.</p>
             </div>
             <div class="service-card reveal">
                 <div class="service-icon">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/><path d="M5 20l4-4M15 16l4 4"/></svg>
                 </div>
-                <span class="service-tag">Sharps-Safe</span>
-                <h3>Needle &amp; Sharps Removal</h3>
+                <h3><a href="/needle-sharps-removal/">Needle &amp; Sharps Removal</a></h3>
                 <p>Safe collection and disposal of discarded needles and sharp objects from homes, communal areas, commercial sites and public spaces.</p>
             </div>
             <div class="service-card reveal">
                 <div class="service-icon">
                     <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
                 </div>
-                <span class="service-tag">Deep Sanitisation</span>
-                <h3>Urine &amp; Faeces Cleaning</h3>
+                <h3><a href="/urine-cleaning/">Urine &amp; Faeces Cleaning</a></h3>
                 <p>Antimicrobial decontamination of affected rooms, carpets, subfloors and sanitaryware — odour fully neutralised, not masked.</p>
             </div>
-            <div class="service-card reveal">
-                <div class="service-icon">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12h4l3 9 6-18 3 9h4"/></svg>
-                </div>
-                <span class="service-tag">Commercial</span>
-                <h3>Commercial Carpet Cleaning</h3>
-                <p>Hot-water extraction for offices, HMOs, care homes, gyms and hospitality — out-of-hours scheduling to keep your operation moving.</p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-icon">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13"/><path d="M8 21v-6h8v6"/></svg>
-                </div>
-                <span class="service-tag">Access Specialist</span>
-                <h3>High-Level Dusting</h3>
-                <p>Ceiling-mounted fans, ductwork, beams, light fittings and warehouse high-bays — full dust and debris removal at height.</p>
-            </div>
-            <div class="service-card reveal">
-                <div class="service-icon">
-                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>
-                </div>
-                <span class="service-tag">Licensed Disposal</span>
-                <h3>Waste Removal &amp; Disposal</h3>
-                <p>Registered waste carrier service — tipping receipts, waste transfer notes and duty-of-care paperwork supplied as standard.</p>
-            </div>
         </div>
+        <p class="services-more">We also handle <a href="/sewage-cleaning/">sewage clean-up</a>, <a href="/extreme-deep-cleaning/">extreme deep cleaning</a>, <a href="/pet-urine-faeces-cleaning/">pet urine and faeces</a>, commercial carpet cleaning, high-level dusting and licensed waste removal.</p>
     </div>
 </section>
 
@@ -1085,45 +986,6 @@
             <div class="who-card reveal">
                 <div class="who-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
                 <div><h4>Insurers &amp; Loss Adjusters</h4><p>Direct invoicing &amp; full reporting on claims.</p></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Before/After Results -->
-<section class="results-section">
-    <div class="container">
-        <div class="results-intro">
-            <div>
-                <span class="section-label label-red">Real Results</span>
-                <h2 class="section-title">The before &amp; the <span>after</span></h2>
-                <p class="section-subtitle" style="margin-top:12px">Every property we handle leaves our care fully decontaminated and restored. These are a few (anonymised) examples of the work our team completes week in, week out.</p>
-            </div>
-            <div class="content-warning reveal">
-                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span>Some images show real conditions our team encounters. Locations, residents and any identifying detail are always kept fully confidential.</span>
-            </div>
-        </div>
-        <div class="results-grid">
-            <div class="result-card reveal">
-                <div class="result-card-img">
-                    <img src="before-clean.jpg" width="1024" height="1536" loading="lazy" alt="Severely soiled bathroom before BioSure attended">
-                    <span class="result-tag before">Before</span>
-                </div>
-                <div class="result-card-body">
-                    <h4>Long-neglected bathroom</h4>
-                    <p>A hoarded property in Merseyside with years of build-up across the sanitaryware. Fully decontaminated and restored in a single day.</p>
-                </div>
-            </div>
-            <div class="result-card reveal">
-                <div class="result-card-img">
-                    <img src="during-clean.jpg" width="1024" height="1536" loading="lazy" alt="BioSure specialist in PPE during a property clearance">
-                    <span class="result-tag during">During</span>
-                </div>
-                <div class="result-card-body">
-                    <h4>Specialist clearance in progress</h4>
-                    <p>Full PPE, sealed-waste protocols and methodical room-by-room working. Every job is handled with the same discipline, however difficult the scene.</p>
-                </div>
             </div>
         </div>
     </div>
@@ -1217,11 +1079,11 @@
     <div class="container">
         <div class="about-grid">
             <div class="about-img-wrap reveal">
-                <img src="during-clean.jpg" width="1024" height="1536" loading="lazy" alt="BioSure specialist in full PPE">
-                <div class="about-floating-badge">
-                    <div class="num">24/7</div>
-                    <div class="lbl">Emergency Call-Out</div>
+                <div class="about-photos">
+                    <div class="about-photo"><img src="before-clean.jpg" width="1024" height="1536" loading="lazy" alt="Severely soiled bathroom before BioSure attended"><span class="result-tag before">Before</span></div>
+                    <div class="about-photo"><img src="during-clean.jpg" width="1024" height="1536" loading="lazy" alt="BioSure specialist in PPE during a property clearance"><span class="result-tag during">During</span></div>
                 </div>
+                <p class="about-note">Addresses and personal details are always kept confidential.</p>
             </div>
             <div class="about-content reveal">
                 <span class="section-label label-red">About BioSure</span>
@@ -1229,22 +1091,6 @@
                 <p class="section-subtitle">BioSure is a family-run specialist cleaning business covering the whole of North West England and North Wales, trusted by families, landlords, funeral directors, letting agents and local authorities.</p>
                 <p class="section-subtitle">We founded BioSure because we saw too many people forced to confront a traumatic scene alone, or paying franchise prices for work that should be handled with more care. Every job is led by a trained, DBS-checked technician — and we treat your home the way we&apos;d want ours treated.</p>
                 <div class="about-features">
-                    <div class="about-feat">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>£5m public liability</span>
-                    </div>
-                    <div class="about-feat">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Licensed waste carrier</span>
-                    </div>
-                    <div class="about-feat">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>DBS-checked technicians</span>
-                    </div>
-                    <div class="about-feat">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        <span>Unmarked vehicles</span>
-                    </div>
                     <div class="about-feat">
                         <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
                         <span>Free written quotes</span>
@@ -1332,19 +1178,6 @@
                         <small>Replies within 24 hours (often much sooner)</small>
                     </div>
                 </div>
-                <div class="contact-detail">
-                    <div class="contact-detail-icon">
-                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                    </div>
-                    <div class="contact-detail-text">
-                        <span style="color:var(--white);font-weight:600;font-size:0.95rem;">North West England &amp; North Wales</span>
-                        <small>Liverpool &middot; Manchester &middot; Chester &middot; Wirral &middot; Wrexham</small>
-                    </div>
-                </div>
-                <div class="emergency-box">
-                    <h4>24/7 Emergency Line</h4>
-                    <div class="big-phone"><a href="tel:+443300432319" onclick="trackCall()">0330 043 2319</a></div>
-                </div>
             </div>
 
             <form class="contact-form reveal" action="https://formsubmit.co/contact@biosure.uk" method="POST">
@@ -1405,9 +1238,6 @@
             </div>
             <div class="footer-col">
                 <h4>Services</h4>
-                <a href="#services">Biohazard Cleaning</a>
-                <a href="#services">Trauma Cleaning</a>
-                <a href="#services">Crime Scene Cleaning</a>
                 <a href="/hoarder-cleaning/">Hoarder Clearance</a>
                 <a href="/after-death-cleaning/">After-Death Cleaning</a>
                 <a href="/pet-urine-faeces-cleaning/">Pet Urine &amp; Faeces</a>
@@ -1416,7 +1246,6 @@
                 <a href="/sewage-cleaning/">Sewage Cleaning</a>
                 <a href="/extreme-deep-cleaning/">Extreme Deep Cleaning</a>
                 <a href="/needle-sharps-removal/">Sharps Removal</a>
-                <a href="#services">Waste Disposal</a>
             </div>
             <div class="footer-col">
                 <h4>Areas We Cover</h4>
@@ -1432,14 +1261,6 @@
                 <a href="/biohazard-cleaning-wigan/">Wigan</a>
                 <a href="/biohazard-cleaning-st-helens/">St Helens</a>
                 <a href="/biohazard-cleaning-stockport/">Stockport</a>
-            </div>
-            <div class="footer-col">
-                <h4>Company</h4>
-                <a href="#about">About</a>
-                <a href="#who">Who We Help</a>
-                <a href="#how">How It Works</a>
-                <a href="#faq">FAQ</a>
-                <a href="#contact">Contact</a>
             </div>
             <div class="footer-col">
                 <h4>Contact</h4>
