@@ -60,7 +60,7 @@
 }
 .r3-hint svg { width: 18px; height: 18px; }
 .r3-hint.gone { opacity: 0; }
-.room3d .hero-rating { bottom: -18px; z-index: 3; text-align: left; }
+.room3d .hero-rating, .room3d .hero-trust-card { bottom: -18px; z-index: 3; text-align: left; }
 
 /* Photos, moved down from the hero */
 .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 36px; }
@@ -68,7 +68,7 @@
 .photo-pair img { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 32%; border-radius: 14px; }
 .photo-pair figcaption { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: var(--gray-700); }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
     .room3d { width: 100%; max-width: 560px; margin: 0 auto; }
 }
 @media (max-width: 560px) {

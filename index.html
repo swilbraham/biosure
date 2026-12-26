@@ -818,6 +818,7 @@
             .cookie-consent { bottom: calc(72px + env(safe-area-inset-bottom)); }
         }
     </style>
+    <link rel="stylesheet" href="assets/room3d.css">
 </head>
 <body>
 
@@ -886,9 +887,22 @@
                 </span>
             </div>
         </div>
-        <div class="hero-image">
-            <img src="before-clean.jpg" width="1024" height="1536" fetchpriority="high" alt="Biohazard situation requiring specialist cleaning">
-            <img src="during-clean.jpg" width="1024" height="1536" fetchpriority="high" alt="BioSure technician in full PPE performing specialist clean-up">
+        <div class="room3d" id="room3d" data-state="before">
+            <div class="r3-switch" role="group" aria-label="Show the room before or after cleaning">
+                <button type="button" data-v="before" aria-pressed="true">Before</button>
+                <button type="button" data-v="after" aria-pressed="false">After</button>
+            </div>
+            <div class="r3-stage">
+                <img class="r3-still r3-still-before" src="assets/room-before.webp" fetchpriority="high" width="1000" height="940" alt="Illustration of a cluttered, stained living room before cleaning">
+                <img class="r3-still r3-still-after" src="assets/room-after.webp" width="1000" height="940" loading="lazy" alt="Illustration of the same living room cleared, clean and bright">
+                <canvas tabindex="0" role="img" aria-label="3D illustration of a living room before and after cleaning. Drag, or use the arrow keys, to turn it."></canvas>
+                <div class="r3-pins">
+                    <button type="button" class="r3-pin" data-at="0.3,0.5,1.72" aria-expanded="false" aria-label="Waste removal"><span class="r3-card"><strong>Waste removed safely</strong><small>By a licensed waste carrier</small></span></button>
+                    <button type="button" class="r3-pin" data-at="1.86,1.72,-2.0" aria-expanded="false" aria-label="Hoarder clearance"><span class="r3-card"><strong>Hoarder clearance</strong><small>Sorted and cleared with respect</small></span></button>
+                    <button type="button" class="r3-pin" data-at="0.35,0.72,-1.55" aria-expanded="false" aria-label="Deep cleaning"><span class="r3-card"><strong>Deep cleaned</strong><small>Floors, walls and furnishings</small></span></button>
+                </div>
+                <span class="r3-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Drag to look around</span>
+            </div>
             <div class="hero-trust-card">
                 <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
                 <div>
@@ -1526,5 +1540,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 
+<script src="assets/room3d.js" defer></script>
 </body>
 </html>
