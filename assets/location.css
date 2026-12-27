@@ -381,3 +381,22 @@
 .location-footer-links a:hover { color: var(--white); }
 
 .legal-line { margin-top: 12px; font-size: 0.75rem; opacity: 0.7; }
+
+/* Cookie consent (Google Consent Mode v2) */
+.cookie-consent {
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 1100;
+    max-width: 600px; margin: 0 auto;
+    background: var(--white); color: var(--gray-700);
+    border: 1px solid var(--gray-200); border-radius: 14px;
+    box-shadow: var(--shadow-md); padding: 16px 18px;
+    display: none; align-items: center; gap: 14px;
+    flex-wrap: wrap; justify-content: space-between;
+}
+.cookie-consent.show { display: flex; }
+.cookie-consent p { font-size: 0.88rem; flex: 1; min-width: 230px; color: var(--gray-500); margin: 0; }
+.cc-actions { display: flex; gap: 12px; align-items: center; }
+.cc-accept { padding: 11px 24px; font-size: 0.95rem; }
+.cc-decline { background: none; border: none; color: var(--gray-500); font-weight: 600; cursor: pointer; font-size: 0.9rem; text-decoration: underline; padding: 8px; }
+@media (max-width: 560px) {
+    .cookie-consent { bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
