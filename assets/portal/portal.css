@@ -74,6 +74,7 @@ dialog h2 { font-size:1.2rem; margin-bottom:6px; overflow-wrap:anywhere; }
 .readonly .layer { pointer-events:none; }
 #pages .field { position:absolute; left:calc(var(--x) * var(--s) * 1px); top:calc(var(--y) * var(--s) * 1px); width:calc(var(--fw) * var(--s) * 1px); height:calc(var(--fh) * var(--s) * 1px); min-height:0 !important; padding:0 2px !important; margin:0; border:1px solid rgba(47,127,224,.55) !important; border-radius:2px !important; background:rgba(47,127,224,.10) !important; font:calc(var(--fs) * var(--s) * 1px)/1.16 Helvetica, Arial, sans-serif; color:#000; resize:none; }
 #pages .field:focus { background:#fff !important; outline:2px solid #2F7FE0; outline-offset:0; }
+#pages .field.sum { background:#E6F2E8 !important; border-color:#5B9A68 !important; }
 input.field[type=checkbox], input.field[type=radio] { accent-color:var(--navy); }
 .tool-draw .field, .tool-tick .field, .tool-cross .field, .tool-date .field, .tool-place .field { pointer-events:none; }
 .mark { position:absolute; left:calc(var(--x) * var(--s) * 1px); top:calc(var(--y) * var(--s) * 1px); width:calc(var(--mw) * var(--s) * 1px); height:calc(var(--mh) * var(--s) * 1px); pointer-events:none; }

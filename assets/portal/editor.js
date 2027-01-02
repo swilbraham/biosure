@@ -2,6 +2,7 @@
 // Positions are in PDF points from the top left of the page as displayed.
 import * as pdfjs from './vendor/pdf.min.js';
 import { ready, printable, wrap, textWidth, fitSize, makeFinished } from './pdf-out.js';
+import { isMoney, workOut } from './sums.js';
 
 const V = new URL('./vendor/', import.meta.url).href;
 pdfjs.GlobalWorkerOptions.workerSrc = V + 'pdf.worker.min.js';
@@ -23,6 +24,25 @@ export async function openEditor({ root, bytes, state, readonly, onChange, askSi
   const changed = () => onChange(S);
   const remember = () => { past.push(JSON.stringify(S)); if (past.length > 60) past.shift(); ui.undo.disabled = false; };
 
+  // ---- boxes that are worked out from others (see sums.js)
+  const answer = (name) => { const f = inputs.get(name); return f && [].concat(S.fields[name] ?? f.first ?? '').join('\n'); };
+  const sums = new Set(); let stuck = null;
+  const lock = (name, yes) => { sums[yes ? 'add' : 'delete'](name); for (const o of inputs.get(name).all) { o.n.readOnly = yes; o.n.classList.toggle('sum', yes); } };
+  // On opening and after Undo: nothing is changed, only boxes that already hold the worked-out figure are locked.
+  function lockSums() { for (const [name, v] of workOut(answer).out) lock(name, v !== null && v === answer(name)); }
+  function doSums() {
+    // A figure that can no longer be worked out is cleared first, so it is never counted as if typed by hand.
+    for (let i = 0; i < 4; i++) {
+      const r = workOut(answer); let again = false; stuck = r.problem;
+      for (const [name, v] of r.out) {
+        if (v === null && !sums.has(name)) continue;
+        if ((v ?? '') !== answer(name)) { S.fields[name] = v ?? ''; for (const o of inputs.get(name).all) o.show(S.fields[name]); again = true; }
+        lock(name, v !== null);
+      }
+      if (!again) break;
+    }
+  }
+
   // ---- pages
   root.replaceChildren(); root.classList.toggle('readonly', !!readonly);
   for (let i = 0; i < pdf.numPages; i++) {
@@ -36,6 +56,7 @@ export async function openEditor({ root, bytes, state, readonly, onChange, askSi
     pages.push(P);
     if (!readonly) { await addFields(P); wire(P); }
   }
+  lockSums();
   const fit = () => (root.clientWidth - 2 * parseFloat(getComputedStyle(root).paddingLeft)) / Math.max(...pages.map((p) => p.view.width));
   const setScale = (s) => {
     const mid = (scrollY + innerHeight / 2) / Math.max(1, document.documentElement.scrollHeight);
@@ -99,7 +120,8 @@ export async function openEditor({ root, bytes, state, readonly, onChange, askSi
       if (size) { const put = show; show = (v) => { put(v); n.style.setProperty('--fs', fit() || 6); }; group.all.at(-1).show = show; }
       const before = S.fields[a.fieldName] ?? first; for (const o of group.all) o.show(before);
       let typing = false;
-      on(n, 'focus', () => { typing = false; choose(null); });
+      on(n, 'focus', () => { typing = false; choose(null); if (sums.has(a.fieldName)) ui.say('This is added up for you. Change the prices to change it'); });
+      if (isMoney(a.fieldName)) on(n, 'change', () => { if (stuck) ui.say(`The total can’t be added up because “${answer(stuck)}” isn’t a number`); });
       on(n, 'input', () => {
         if (!typing) { remember(); typing = true; }
         if (n.type !== 'checkbox' && n.type !== 'radio' && a.fieldType !== 'Ch') { const ok = printable(n.value); if (ok !== n.value) { n.value = ok; ui.say('That character can’t be printed in the form, so it was left out'); } }
@@ -108,6 +130,7 @@ export async function openEditor({ root, bytes, state, readonly, onChange, askSi
         S.fields[a.fieldName] = read();
         if (size) n.style.setProperty('--fs', fit() || 6);
         for (const o of inputs.get(a.fieldName).all) if (o.n !== n) o.show(S.fields[a.fieldName]);
+        if (isMoney(a.fieldName)) doSums();
         if (n.type === 'checkbox' || n.type === 'radio') typing = false;
         changed();
       });
@@ -258,7 +281,7 @@ export async function openEditor({ root, bytes, state, readonly, onChange, askSi
   ui.undo.disabled = true;
   ui.undo.onclick = () => {
     stopEdit(); choose(null); const was = past.pop(); ui.undo.disabled = !past.length; if (!was) return;
-    S = JSON.parse(was); for (const [name, f] of inputs) for (const o of f.all) o.show(S.fields[name] ?? f.first);
+    S = JSON.parse(was); for (const [name, f] of inputs) for (const o of f.all) o.show(S.fields[name] ?? f.first); lockSums();
     showAll(); changed();
   };
   on(document, 'keydown', (e) => {
