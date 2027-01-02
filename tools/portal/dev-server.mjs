@@ -49,7 +49,7 @@ const MIME = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/java
 http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host}`);
-    for (const r of rules) if (new RegExp('^' + r.source.replace('/:path*', '(/.*)?') + '$').test(url.pathname)) for (const h of r.headers) res.setHeader(h.key, h.value);
+    for (const r of rules) if (new RegExp('^' + r.source + '$').test(url.pathname)) for (const h of r.headers) res.setHeader(h.key, h.value);
     const chunks = []; for await (const c of req) chunks.push(c);
     const sent = Buffer.concat(chunks);
     if (url.pathname === '/api/portal' || url.pathname === '/__upload') {

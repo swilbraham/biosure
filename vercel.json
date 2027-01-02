@@ -27,7 +27,7 @@
             ]
         },
         {
-            "source": "/portal/:path*",
+            "source": "/portal(.*)",
             "headers": [
                 {
                     "key": "Content-Security-Policy",
