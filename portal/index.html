@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0A2240">
+<title>BioSure documents</title>
+<link rel="icon" href="/logo.jpg">
+<link rel="stylesheet" href="/assets/portal/portal.css">
+<script type="module" src="/assets/portal/app.js"></script>
+</head>
+<body>
+<noscript><p style="padding:24px">Please turn on JavaScript to use BioSure documents.</p></noscript>
+
+<main id="signin" class="signin" hidden>
+  <form id="signin-form" method="post" action="/portal/">
+    <img src="/logo.jpg" width="240" height="89" alt="BioSure">
+    <h1>Documents sign-in</h1>
+    <label for="login">Email</label>
+    <input id="login" name="username" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="password">Password</label>
+    <div class="with-button">
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="button" class="quiet" id="reveal" aria-pressed="false">Show</button>
+    </div>
+    <p class="error" id="signin-error" role="alert"></p>
+    <button class="primary wide" type="submit">Sign in</button>
+  </form>
+</main>
+
+<div id="library" hidden>
+  <header class="bar">
+    <img src="/logo.jpg" width="120" height="44" alt="BioSure">
+    <h1>Documents</h1>
+    <button class="on-dark" id="signout">Sign out</button>
+  </header>
+  <main class="list-page">
+    <div class="list-tools">
+      <button class="primary" id="upload">Upload documents</button>
+      <input type="search" id="search" placeholder="Search by name" aria-label="Search by name">
+      <input type="file" id="picker" multiple hidden accept=".pdf,.doc,.docx,.xls,.xlsx,image/jpeg,image/png">
+    </div>
+    <p class="notice" id="list-notice" role="status" hidden></p>
+    <section aria-labelledby="h-doing"><h2 id="h-doing">In progress</h2><ul id="doing"></ul></section>
+    <section aria-labelledby="h-blank"><h2 id="h-blank">Blank forms</h2><ul id="blank"></ul></section>
+    <section aria-labelledby="h-done"><h2 id="h-done">Completed</h2><ul id="done"></ul></section>
+  </main>
+</div>
+
+<div id="editor" hidden>
+  <header class="bar">
+    <button class="on-dark" id="back">Back</button>
+    <div class="doc-title"><h1 id="doc-name"></h1><p id="save-state" role="status"></p></div>
+    <button class="on-dark" id="save">Save</button>
+    <button class="primary" id="finish">Finish</button>
+  </header>
+  <div id="pages" class="pages" tabindex="-1"></div>
+  <div id="mark-tools" class="mark-tools" hidden>
+    <button data-do="edit">Edit</button><button data-do="smaller">Smaller</button><button data-do="bigger">Bigger</button><button data-do="delete" class="danger">Delete</button>
+  </div>
+  <div class="zoom"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-in" aria-label="Zoom in">+</button></div>
+  <p id="hint" class="hint" role="status" hidden></p>
+  <nav class="tools" id="tools" aria-label="Tools">
+    <button data-tool="move"><svg viewBox="0 0 24 24"><path d="M5 3l6 17 2.5-7L20 10.5z"/></svg>Select</button>
+    <button data-tool="text"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Text</button>
+    <button data-tool="tick"><svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></svg>Tick</button>
+    <button data-tool="cross"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>Cross</button>
+    <button data-tool="date"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Date</button>
+    <button data-tool="sign"><svg viewBox="0 0 24 24"><path d="M3 17c4-12 8-14 7-7s-3 8 1 4 3 3 5 2 2-2 5-1M3 21h18"/></svg>Sign</button>
+    <button data-tool="draw"><svg viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg>Draw</button>
+    <button id="undo"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 010 10H9"/></svg>Undo</button>
+  </nav>
+</div>
+
+<dialog id="ask"><form method="dialog">
+  <h2 id="ask-title"></h2><p id="ask-text"></p>
+  <div id="ask-fields"></div>
+  <p class="error" id="ask-error" role="alert"></p>
+  <div class="row" id="ask-buttons"></div>
+</form></dialog>
+
+<dialog id="pad"><form method="dialog">
+  <h2>Sign here</h2>
+  <canvas id="pad-canvas" aria-label="Signature area"></canvas>
+  <div class="row"><button type="button" class="primary" id="pad-done">Use signature</button><button type="button" id="pad-clear">Clear</button><button type="button" id="pad-cancel">Cancel</button></div>
+</form></dialog>
+</body>
+</html>

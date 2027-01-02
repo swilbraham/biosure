@@ -6,3 +6,10 @@
 
 # Duplicate copies of assets
 * - Copy.*
+
+# Secrets, private documents and installed packages. This repository is public.
+node_modules/
+.vercel/
+.env*
+tools/portal/.dev/
+.vercel
