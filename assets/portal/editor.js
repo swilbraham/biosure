@@ -1,7 +1,7 @@
 // The on-screen form: shows each page with its answers on top.
 // Positions are in PDF points from the top left of the page as displayed.
 import * as pdfjs from './vendor/pdf.min.js';
-import { ready, printable, wrap, textWidth, makeFinished } from './pdf-out.js';
+import { ready, printable, wrap, textWidth, fitSize, makeFinished } from './pdf-out.js';
 
 const V = new URL('./vendor/', import.meta.url).href;
 pdfjs.GlobalWorkerOptions.workerSrc = V + 'pdf.worker.min.js';
@@ -91,15 +91,22 @@ export async function openEditor({ root, bytes, state, readonly, onChange, askSi
       if (a.readOnly) n.disabled = true;
       const fs = a.defaultAppearanceData?.fontSize || (a.multiLine ? 11 : Math.min(12, h * 0.68));
       for (const [k, v] of Object.entries({ x: Math.min(x1, x2), y: Math.min(y1, y2), fw: w, fh: h, fs })) n.style.setProperty('--' + k, v);
-      show(S.fields[a.fieldName] ?? first);
-      if (!inputs.has(a.fieldName)) inputs.set(a.fieldName, { first, all: [] });
-      inputs.get(a.fieldName).all.push({ n, show });
+      if (!inputs.has(a.fieldName)) inputs.set(a.fieldName, { first, all: [], boxes: [] });
+      const group = inputs.get(a.fieldName), typed = a.fieldType === 'Tx', size = typed && !a.comb && a.defaultAppearanceData?.fontSize;
+      group.all.push({ n, show }); group.boxes.push({ w: a.rect[2] - a.rect[0], h: a.rect[3] - a.rect[1] });
+      // Long answers shrink to fit, as they will in the finished PDF.
+      const fit = () => (size ? fitSize(n.value, size, group.boxes, a.multiLine) : fs);
+      if (size) { const put = show; show = (v) => { put(v); n.style.setProperty('--fs', fit() || 6); }; group.all.at(-1).show = show; }
+      const before = S.fields[a.fieldName] ?? first; for (const o of group.all) o.show(before);
       let typing = false;
       on(n, 'focus', () => { typing = false; choose(null); });
       on(n, 'input', () => {
         if (!typing) { remember(); typing = true; }
         if (n.type !== 'checkbox' && n.type !== 'radio' && a.fieldType !== 'Ch') { const ok = printable(n.value); if (ok !== n.value) { n.value = ok; ui.say('That character can’t be printed in the form, so it was left out'); } }
+        const was = [].concat(S.fields[a.fieldName] ?? first ?? '').join('\n');
+        if (size && !fit() && n.value.length > was.length) { show(was); ui.say('This box is full. Put the rest in a notes box, or add it with the Text tool'); return; }
         S.fields[a.fieldName] = read();
+        if (size) n.style.setProperty('--fs', fit() || 6);
         for (const o of inputs.get(a.fieldName).all) if (o.n !== n) o.show(S.fields[a.fieldName]);
         if (n.type === 'checkbox' || n.type === 'radio') typing = false;
         changed();

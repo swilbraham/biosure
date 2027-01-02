@@ -9,7 +9,8 @@ const blobStore = {
   async read(path) {
     const r = await get(path, { access: 'private', useCache: false });
     if (!r || r.statusCode !== 200) return null;
-    return { stream: r.stream, etag: r.blob.etag, size: r.blob.size, type: r.blob.contentType };
+    // Files over about 1 KB come back compressed with a "weak" tag (W/"..."), which ifMatch never accepts.
+    return { stream: r.stream, etag: r.blob.etag.replace(/^W\//, ''), size: r.blob.size, type: r.blob.contentType };
   },
   async write(path, body, { type, ifMatch } = {}) {
     try {

@@ -37,6 +37,13 @@ export function wrap(text, size, width) {
 }
 export const textWidth = (s, size) => measurer.widthOfTextAtSize(s, size);
 
+// The largest size, from the form's own size down to 6, at which an answer fits every box it goes in. 0 if it can't fit.
+export function fitSize(text, size, boxes, multi) {
+  const fits = (z) => boxes.every(({ w, h }) => (multi ? wrap(text, z, w - 8).length * z * 1.15 <= h - 5 : textWidth(text, z) <= w - 6));
+  for (let z = size; z >= Math.min(size, 6); z -= 0.5) if (fits(z)) return z;
+  return 0;
+}
+
 export async function checkPdf(bytes) {
   const d = await L.PDFDocument.load(bytes, { updateMetadata: false });
   if (!d.getPageCount()) throw new Error('empty');
@@ -55,12 +62,21 @@ export async function photoToPdf(file) {
   return d.save();
 }
 
+// Long answers print smaller rather than being cut off at the edge of the box.
+function shrink(f, value) {
+  const ws = f.acroField.getWidgets(), sizeIn = (d) => +(/([\d.]+)\s+Tf/.exec(d || '')?.[1] || 0);
+  const size = sizeIn(ws[0]?.getDefaultAppearance() || f.acroField.getDefaultAppearance());
+  if (!value || !size || f.isCombed()) return; // size 0 means the form already fits the text itself
+  const fit = fitSize(value, size, ws.map((w) => { const r = w.getRectangle(); return { w: r.width, h: r.height }; }), f.isMultiline());
+  if (fit !== size) f.setFontSize(fit || 6);
+}
+
 function fill(doc, fields, font) {
   const form = doc.getForm(), missed = [];
   for (const [name, value] of Object.entries(fields)) {
     try {
       const f = form.getField(name);
-      if (f instanceof L.PDFTextField) { if (f.isRichFormatted()) f.disableRichFormatting(); f.setText(value || undefined); }
+      if (f instanceof L.PDFTextField) { if (f.isRichFormatted()) f.disableRichFormatting(); f.setText(value || undefined); shrink(f, value); }
       else if (f instanceof L.PDFDropdown || f instanceof L.PDFOptionList) {
         const vals = [].concat(value).filter(Boolean);
         if (!vals.length) f.clear();
